@@ -10,6 +10,7 @@ public class MemberDto {
         @NotBlank
         @Size(min = 5, max = 15)
         private String memberNick;
+
         @NotBlank
         private String memberPassword;
     }
