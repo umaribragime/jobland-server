@@ -5,8 +5,8 @@ import org.springframework.stereotype.Service;
 @Service
 public class MemberService {
 
-    public String getMember() {
-        return "Hello, this is a Member!";
+    public String signup() {
+        return "Member signed up!";
     }
 
     public String login() {
