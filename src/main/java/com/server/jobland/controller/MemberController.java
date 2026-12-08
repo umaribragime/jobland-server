@@ -5,8 +5,10 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.server.jobland.dto.MemberDto;
 import com.server.jobland.service.MemberService;
 
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
 @RestController
@@ -23,7 +25,7 @@ public class MemberController {
     }
 
     @PostMapping("/login")
-    public String login(@RequestBody Object request) {
+    public String login(@Valid @RequestBody MemberDto.Login request) {
         System.out.println("Request: " + request);
         return memberService.login();
     }
