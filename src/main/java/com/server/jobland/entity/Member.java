@@ -43,7 +43,7 @@ public class Member {
     @Column(nullable = false, unique = true)
     private String memberPhone;
 
-    @Column(nullable = false, columnDefinition = "VARCHAR(20)")
+    @Column(columnDefinition = "VARCHAR(20)")
     @Enumerated(EnumType.STRING)
     private MemberType memberType;
 
@@ -53,7 +53,7 @@ public class Member {
     @Column(columnDefinition = "INT DEFAULT 0")
     private Integer memberViews;
 
-    @Column(nullable = false, columnDefinition = "VARCHAR(20) DEFAULT 'ACTIVE'")
+    @Column(columnDefinition = "VARCHAR(20) DEFAULT 'ACTIVE'")
     @Enumerated(EnumType.STRING)
     private MemberStatus memberStatus;
 
@@ -66,7 +66,7 @@ public class Member {
 
     private String memberTeamSize;
 
-    @Column(nullable = false, columnDefinition = "VARCHAR(24)")
+    @Column(columnDefinition = "VARCHAR(24)")
     @Enumerated(EnumType.STRING)
     private Country memberCountry;
 
@@ -82,11 +82,11 @@ public class Member {
 
     private String memberHourRate;
 
-    @Column(nullable = false, columnDefinition = "VARCHAR(20)")
+    @Column(columnDefinition = "VARCHAR(20)")
     @Enumerated(EnumType.STRING)
     private Category memberCategory;
 
-    @Column(nullable = false, columnDefinition = "VARCHAR(20) DEFAULT 'NO'")
+    @Column(columnDefinition = "VARCHAR(20) DEFAULT 'NO'")
     @Enumerated(EnumType.STRING)
     private MemberFeatured memberFeatured;
 
@@ -94,6 +94,6 @@ public class Member {
     private Integer activeJobs;
 
     @CreationTimestamp
-    @Column(nullable = false, updatable = false)
+    @Column(updatable = false)
     private LocalDateTime createdAt;
 }
