@@ -19,8 +19,8 @@ public class MemberController {
     final private MemberService memberService;
 
     @PostMapping("/signup")
-    public String signup(@RequestBody Object request) {
-        System.out.println("Request: " + request);
+    public String signup(@Valid @RequestBody MemberDto.Signup body) {
+        System.out.println(body);
         return memberService.signup();
     }
 
