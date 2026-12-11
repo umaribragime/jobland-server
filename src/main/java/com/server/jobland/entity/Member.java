@@ -6,6 +6,7 @@ import java.util.Locale.Category;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.DynamicInsert;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.server.jobland.lib.enums.Country;
 import com.server.jobland.lib.enums.MemberFeatured;
 import com.server.jobland.lib.enums.MemberStatus;
@@ -38,6 +39,7 @@ public class Member {
     private String memberNick;
 
     @Column(nullable = false)
+    @JsonIgnore
     private String memberPassword;
 
     @Column(nullable = false, unique = true)
