@@ -8,6 +8,7 @@ import org.springframework.web.ErrorResponse;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.server.ResponseStatusException;
 
 import com.server.jobland.dto.ApiResponse;
 import com.server.jobland.lib.AppErrors;
@@ -28,6 +29,15 @@ public class GlobalExceptionHandler {
         }
 
         return ResponseEntity.status(statusCode).body(ApiResponse.error(statusCode, errorMessage));
+    }
+
+    @ExceptionHandler(ResponseStatusException.class)
+    public ResponseEntity<Object> handleResponseStatusException(ResponseStatusException ex) {
+        int statusCode = HttpStatus.BAD_REQUEST.value();
+        String statusMessage = ex.getReason() != null ? ex.getReason() : ex.getMessage();
+
+        return ResponseEntity.status(statusCode).body(ApiResponse.error(statusCode, statusMessage));
+
     }
 
     @ExceptionHandler(Exception.class)
