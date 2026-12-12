@@ -26,13 +26,22 @@ public class MemberController {
     @PostMapping("/signup")
     public ResponseEntity<Object> signup(@Valid @RequestBody MemberDto.Signup body) {
         Member member = memberService.signup(body);
+
+        // TODO: token authentication
+
         Map<String, Object> result = Map.of("Member", member);
         return ResponseEntity.status(HttpStatus.CREATED).body(result);
     }
 
     @PostMapping("/login")
-    public String login(@Valid @RequestBody MemberDto.Login request) {
-        System.out.println("Request: " + request);
-        return memberService.login();
+    public ResponseEntity<Object> login(@Valid @RequestBody MemberDto.Login body) {
+        Member member = memberService.login(body);
+
+        // TODO: token authentication
+
+        Map<String, Object> result = Map.of("Member", member);
+
+        return ResponseEntity.ok().body(result);
+
     }
 }

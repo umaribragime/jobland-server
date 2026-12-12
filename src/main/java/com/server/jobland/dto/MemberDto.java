@@ -35,10 +35,11 @@ public class MemberDto {
     @Data
     public static class Login {
         @NotBlank
-        @Size(min = 5, max = 15)
+        @Size(min = 2, max = 15)
         private String memberNick;
 
         @NotBlank
+        @Size(min = 2, max = 15)
         private String memberPassword;
     }
 

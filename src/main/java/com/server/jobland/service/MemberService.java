@@ -8,6 +8,7 @@ import org.springframework.web.server.ResponseStatusException;
 import com.server.jobland.dto.MemberDto;
 import com.server.jobland.entity.Member;
 import com.server.jobland.lib.AppErrors;
+import com.server.jobland.lib.enums.MemberStatus;
 import com.server.jobland.lib.enums.MemberType;
 import com.server.jobland.repository.MemberRepository;
 
@@ -39,8 +40,19 @@ public class MemberService {
 
     }
 
-    public String login() {
-        return "Member logged in!";
+    public Member login(MemberDto.Login data) {
+        String nick = data.getMemberNick().toLowerCase();
+        Member member = memberRepository.findByMemberNick(nick)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, AppErrors.LOGIN_FAILED));
+
+        boolean isMatch = passwordEncoder.matches(data.getMemberPassword(), member.getMemberPassword());
+        if (!isMatch) {
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, AppErrors.LOGIN_FAILED);
+        }
+        if (member.getMemberStatus() != MemberStatus.ACTIVE) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, AppErrors.INACTIVE_USER);
+        }
+        return member;
     }
 
 }
