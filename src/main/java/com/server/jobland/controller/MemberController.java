@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.server.jobland.dto.MemberDto;
 import com.server.jobland.entity.Member;
+import com.server.jobland.service.AuthService;
 import com.server.jobland.service.MemberService;
 
 import jakarta.validation.Valid;
@@ -22,14 +23,16 @@ import lombok.RequiredArgsConstructor;
 public class MemberController {
 
     final private MemberService memberService;
+    final private AuthService authService;
 
     @PostMapping("/signup")
     public ResponseEntity<Object> signup(@Valid @RequestBody MemberDto.Signup body) {
         Member member = memberService.signup(body);
 
         // TODO: token authentication
+        String token = authService.createToken(member);
 
-        Map<String, Object> result = Map.of("Member", member);
+        Map<String, Object> result = Map.of("Member", member, "Token", token);
         return ResponseEntity.status(HttpStatus.CREATED).body(result);
     }
 
@@ -38,8 +41,9 @@ public class MemberController {
         Member member = memberService.login(body);
 
         // TODO: token authentication
+        String token = authService.createToken(member);
 
-        Map<String, Object> result = Map.of("Member", member);
+        Map<String, Object> result = Map.of("Member", member, "Token", token);
 
         return ResponseEntity.ok().body(result);
 
