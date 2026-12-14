@@ -7,5 +7,7 @@ public class AppErrors {
     public static final String ADMIN_SIGNUP_NOT_ALLOWED = "admin signup is not allowed!";
     public static final String LOGIN_FAILED = "username or password is incorrect!";
     public static final String INACTIVE_USER = "your account is blocked or inactive!";
+    public static final String UNAUTHENTICATED = "You are not authenticated, please login first!";
+    public static final String ACCESS_DENIED = "Allowed only for authenticated users with a correct role!";
 
 }

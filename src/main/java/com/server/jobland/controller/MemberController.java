@@ -5,7 +5,6 @@ import java.util.Map;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -14,6 +13,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.server.jobland.dto.MemberDto;
 import com.server.jobland.entity.Member;
+import com.server.jobland.security.SecurityUtils;
 import com.server.jobland.service.AuthService;
 import com.server.jobland.service.MemberService;
 
@@ -25,8 +25,9 @@ import lombok.RequiredArgsConstructor;
 @RequestMapping("/api/member")
 public class MemberController {
 
-    final private MemberService memberService;
-    final private AuthService authService;
+    private final MemberService memberService;
+    private final AuthService authService;
+    private final SecurityUtils securityUtils;
 
     @PostMapping("/signup")
     public ResponseEntity<Object> signup(@Valid @RequestBody MemberDto.Signup body) {
@@ -51,10 +52,11 @@ public class MemberController {
 
     }
 
-    @PreAuthorize("isAuthenticated()")
-    // @PreAuthorize("hasRole('COMPANY')")
+    // @PreAuthorize("isAuthenticated()")
+    @PreAuthorize("hasRole('COMPANY')")
     @GetMapping("/checkMe")
     public Object checkMe() {
-        return SecurityContextHolder.getContext().getAuthentication();
+        String memberNick = securityUtils.getCurrentUser().getMemberNick();
+        return memberNick;
     }
 }
