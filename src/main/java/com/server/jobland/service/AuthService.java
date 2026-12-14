@@ -45,4 +45,13 @@ public class AuthService {
                 .compact();
     }
 
+    public Map<String, Object> parseToken(String token) {
+        return Jwts.parserBuilder()
+                .setSigningKey(secretKey)
+                .build()
+                .parseClaimsJws(token)
+                .getBody();
+
+    }
+
 }

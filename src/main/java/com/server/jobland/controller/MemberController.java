@@ -4,6 +4,9 @@ import java.util.Map;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -40,12 +43,18 @@ public class MemberController {
     public ResponseEntity<Object> login(@Valid @RequestBody MemberDto.Login body) {
         Member member = memberService.login(body);
 
-        // TODO: token authentication
         String token = authService.createToken(member);
 
         Map<String, Object> result = Map.of("Member", member, "Token", token);
 
         return ResponseEntity.ok().body(result);
 
+    }
+
+    @PreAuthorize("isAuthenticated()")
+    // @PreAuthorize("hasRole('COMPANY')")
+    @GetMapping("/checkMe")
+    public Object checkMe() {
+        return SecurityContextHolder.getContext().getAuthentication();
     }
 }
