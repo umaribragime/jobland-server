@@ -70,4 +70,21 @@ public class MemberService {
         return member;
     }
 
+    public Member getMember(String id) {
+        Member targetMember = memberRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, AppErrors.DATA_NOT_FOUND));
+
+        if (targetMember.getMemberStatus() != MemberStatus.ACTIVE) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, AppErrors.DATA_NOT_FOUND);
+        }
+
+        if (securityUtils.isLoggedIn()) {
+            String visitorId = securityUtils.getCurrentUser().getId();
+            // view excist?
+            // if not i + 1 new view fot targetMember
+
+        }
+        return targetMember;
+    }
+
 }

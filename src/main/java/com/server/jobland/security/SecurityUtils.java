@@ -14,4 +14,9 @@ public class SecurityUtils {
         return null;
     }
 
+    // Check if the user logged in or not...
+    public boolean isLoggedIn() {
+        return getCurrentUser() != null;
+    }
+
 }

@@ -9,5 +9,5 @@ public class AppErrors {
     public static final String INACTIVE_USER = "your account is blocked or inactive!";
     public static final String UNAUTHENTICATED = "You are not authenticated, please login first!";
     public static final String ACCESS_DENIED = "Allowed only for authenticated users with a correct role!";
-
+    public static final String DATA_NOT_FOUND = "data not found!";
 }
