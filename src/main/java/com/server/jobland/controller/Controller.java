@@ -8,7 +8,7 @@ public class Controller {
 
     @GetMapping("/")
     public String home() {
-        return "You're back Idiot!";
+        return "You're back Home You Idiot!";
     }
 
 }

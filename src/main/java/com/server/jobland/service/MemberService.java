@@ -11,6 +11,7 @@ import com.server.jobland.lib.AppErrors;
 import com.server.jobland.lib.enums.MemberStatus;
 import com.server.jobland.lib.enums.MemberType;
 import com.server.jobland.repository.MemberRepository;
+import com.server.jobland.security.SecurityUtils;
 
 import lombok.RequiredArgsConstructor;
 
@@ -20,6 +21,7 @@ public class MemberService {
 
     private final MemberRepository memberRepository;
     private final PasswordEncoder passwordEncoder;
+    private final SecurityUtils securityUtils;
 
     public Member signup(MemberDto.Signup data) {
         if (data.getMemberType() == MemberType.ADMIN) {
@@ -52,6 +54,19 @@ public class MemberService {
         if (member.getMemberStatus() != MemberStatus.ACTIVE) {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN, AppErrors.INACTIVE_USER);
         }
+        return member;
+    }
+
+    public Member checkMe() {
+        String memberId = securityUtils.getCurrentUser().getId();
+
+        Member member = memberRepository.findById(memberId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, AppErrors.SOMETHING_WENT_WRONG));
+
+        if (member.getMemberStatus() != MemberStatus.ACTIVE) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, AppErrors.INACTIVE_USER);
+        }
+
         return member;
     }
 

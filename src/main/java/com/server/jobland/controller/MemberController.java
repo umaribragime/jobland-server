@@ -13,7 +13,6 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.server.jobland.dto.MemberDto;
 import com.server.jobland.entity.Member;
-import com.server.jobland.security.SecurityUtils;
 import com.server.jobland.service.AuthService;
 import com.server.jobland.service.MemberService;
 
@@ -27,7 +26,6 @@ public class MemberController {
 
     private final MemberService memberService;
     private final AuthService authService;
-    private final SecurityUtils securityUtils;
 
     @PostMapping("/signup")
     public ResponseEntity<Object> signup(@Valid @RequestBody MemberDto.Signup body) {
@@ -52,11 +50,10 @@ public class MemberController {
 
     }
 
-    // @PreAuthorize("isAuthenticated()")
-    @PreAuthorize("hasRole('COMPANY')")
+    @PreAuthorize("isAuthenticated()")
     @GetMapping("/checkMe")
     public Object checkMe() {
-        String memberNick = securityUtils.getCurrentUser().getMemberNick();
-        return memberNick;
+        Member result = memberService.checkMe();
+        return ResponseEntity.ok().body(result);
     }
 }
