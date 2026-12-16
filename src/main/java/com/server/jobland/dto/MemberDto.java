@@ -1,8 +1,11 @@
 package com.server.jobland.dto;
 
 import com.server.jobland.lib.AppErrors;
+import com.server.jobland.lib.enums.CategoryType;
+import com.server.jobland.lib.enums.MemberSort;
 import com.server.jobland.lib.enums.MemberType;
 
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
@@ -41,6 +44,26 @@ public class MemberDto {
         @NotBlank
         @Size(min = 2, max = 15)
         private String memberPassword;
+    }
+
+    @Data
+    public static class MemberInquiry {
+        @NotNull
+        @Min(1)
+        Integer page;
+
+        @NotNull
+        @Min(1)
+        Integer limit;
+
+        MemberSort sort;
+
+        MemberType memberType;
+
+        CategoryType memCategory;
+
+        String search;
+
     }
 
 }

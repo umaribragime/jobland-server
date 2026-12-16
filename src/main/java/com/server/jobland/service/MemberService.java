@@ -1,5 +1,6 @@
 package com.server.jobland.service;
 
+import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -8,6 +9,7 @@ import org.springframework.web.server.ResponseStatusException;
 import com.server.jobland.dto.MemberDto;
 import com.server.jobland.entity.Member;
 import com.server.jobland.lib.AppErrors;
+import com.server.jobland.lib.enums.MemberSort;
 import com.server.jobland.lib.enums.MemberStatus;
 import com.server.jobland.lib.enums.MemberType;
 import com.server.jobland.lib.enums.ViewGroup;
@@ -95,6 +97,16 @@ public class MemberService {
     @Transactional
     public void updateMemberView(String memberId) {
         memberRepository.incrementMemberViews(memberId);
+    }
+
+    public Object getMembers(MemberDto.MemberInquiry query) {
+        Integer page = query.getPage();
+        Integer limit = query.getLimit();
+
+        MemberSort sortParams = query.getSort() != null ? query.getSort() : MemberSort.CREATED_AT;
+        Sort sort = MemberSort.MEMBER_VIEWS.equals(sortParams) ? Sort.by(Sort.Direction.DESC, "MEMBER_VIEWS")
+                : Sort.by(Sort.Direction.DESC, "CREATED_AT");
+        return "Get Members List API!";
     }
 
 }
