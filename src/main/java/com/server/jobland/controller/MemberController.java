@@ -32,7 +32,6 @@ public class MemberController {
     public ResponseEntity<Object> signup(@Valid @RequestBody MemberDto.Signup body) {
         Member member = memberService.signup(body);
 
-        // TODO: token authentication
         String token = authService.createToken(member);
 
         Map<String, Object> result = Map.of("Member", member, "Token", token);

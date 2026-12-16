@@ -10,9 +10,11 @@ import com.server.jobland.entity.Member;
 import com.server.jobland.lib.AppErrors;
 import com.server.jobland.lib.enums.MemberStatus;
 import com.server.jobland.lib.enums.MemberType;
+import com.server.jobland.lib.enums.ViewGroup;
 import com.server.jobland.repository.MemberRepository;
 import com.server.jobland.security.SecurityUtils;
 
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 
 @Service
@@ -22,6 +24,7 @@ public class MemberService {
     private final MemberRepository memberRepository;
     private final PasswordEncoder passwordEncoder;
     private final SecurityUtils securityUtils;
+    private final ViewService viewService;
 
     public Member signup(MemberDto.Signup data) {
         if (data.getMemberType() == MemberType.ADMIN) {
@@ -70,8 +73,8 @@ public class MemberService {
         return member;
     }
 
-    public Member getMember(String id) {
-        Member targetMember = memberRepository.findById(id)
+    public Member getMember(String targetId) {
+        Member targetMember = memberRepository.findById(targetId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, AppErrors.DATA_NOT_FOUND));
 
         if (targetMember.getMemberStatus() != MemberStatus.ACTIVE) {
@@ -80,11 +83,18 @@ public class MemberService {
 
         if (securityUtils.isLoggedIn()) {
             String visitorId = securityUtils.getCurrentUser().getId();
-            // view excist?
-            // if not i + 1 new view fot targetMember
+            boolean existView = viewService.recordView(visitorId, targetId, ViewGroup.MEMBER);
+            if (existView) {
+                targetMember.setMemberViews(targetMember.getMemberViews() + 1);
+            }
 
         }
         return targetMember;
+    }
+
+    @Transactional
+    public void updateMemberView(String memberId) {
+        memberRepository.incrementMemberViews(memberId);
     }
 
 }
