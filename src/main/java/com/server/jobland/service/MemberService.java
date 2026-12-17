@@ -14,6 +14,7 @@ import org.springframework.web.server.ResponseStatusException;
 import com.server.jobland.dto.MemberDto;
 import com.server.jobland.entity.Member;
 import com.server.jobland.lib.AppErrors;
+import com.server.jobland.lib.AppUtils;
 import com.server.jobland.lib.enums.MemberSort;
 import com.server.jobland.lib.enums.MemberStatus;
 import com.server.jobland.lib.enums.MemberType;
@@ -126,8 +127,22 @@ public class MemberService {
         Map<String, Object> result = new HashMap<>();
         result.put("list", memberList.getContent());
         result.put("total", memberList.getTotalElements());
+        result.put("pages", memberList.getTotalPages());
 
         return result;
+    }
+
+    public Member updateMember(MemberDto.UpdateMember data) {
+        String memberId = securityUtils.getCurrentUser().getId();
+        Member member = memberRepository.findById(memberId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, AppErrors.DATA_NOT_FOUND));
+
+        if (member.getMemberStatus() != MemberStatus.ACTIVE) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, AppErrors.DATA_NOT_FOUND);
+        }
+        AppUtils.copyNonNull(data, member);
+        memberRepository.save(member);
+        return memberRepository.save(member);
     }
 
 }

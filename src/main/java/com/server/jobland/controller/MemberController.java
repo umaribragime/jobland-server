@@ -69,4 +69,11 @@ public class MemberController {
         Object result = memberService.getMembers(query);
         return ResponseEntity.ok(result);
     }
+
+    @PreAuthorize("isAuthenticated()")
+    @PostMapping("/update")
+    public ResponseEntity<Member> updateMember(@Valid @RequestBody MemberDto.UpdateMember body) {
+        Member result = memberService.updateMember(body);
+        return ResponseEntity.ok(result);
+    }
 }

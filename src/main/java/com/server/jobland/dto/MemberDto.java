@@ -2,11 +2,13 @@ package com.server.jobland.dto;
 
 import com.server.jobland.lib.AppErrors;
 import com.server.jobland.lib.enums.CategoryType;
+import com.server.jobland.lib.enums.Country;
 import com.server.jobland.lib.enums.MemberFeatured;
 import com.server.jobland.lib.enums.MemberSort;
 import com.server.jobland.lib.enums.MemberStatus;
 import com.server.jobland.lib.enums.MemberType;
 
+import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -70,6 +72,43 @@ public class MemberDto {
 
         String search;
 
+    }
+
+    @Data
+    public static class UpdateMember {
+        @Size(min = 2, max = 15)
+        private String memberNick;
+
+        @Size(min = 9, max = 15)
+        @Pattern(regexp = "^[+]?[0-9]+$", message = AppErrors.INVALID_PHONE_NUMBER)
+        private String memberPhone;
+
+        private Integer memberAge;
+
+        @Email()
+        private String memberEmail;
+
+        private String memberImage;
+
+        private String memberWebsite;
+
+        private String memberTeamSize;
+
+        private Country memberCountry;
+
+        private String memberCity;
+
+        private String memberDescription;
+
+        private Double memberSalary;
+
+        private String memberExperience;
+
+        private String memberLanguage;
+
+        private String memberHourRate;
+
+        private CategoryType memberCategory;
     }
 
 }
