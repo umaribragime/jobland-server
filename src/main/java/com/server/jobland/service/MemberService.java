@@ -1,5 +1,10 @@
 package com.server.jobland.service;
 
+import java.util.HashMap;
+import java.util.Map;
+
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -99,14 +104,30 @@ public class MemberService {
         memberRepository.incrementMemberViews(memberId);
     }
 
-    public Object getMembers(MemberDto.MemberInquiry query) {
+    public Map<String, Object> getMembers(MemberDto.MemberInquiry query) {
         Integer page = query.getPage();
         Integer limit = query.getLimit();
 
-        MemberSort sortParams = query.getSort() != null ? query.getSort() : MemberSort.CREATED_AT;
-        Sort sort = MemberSort.MEMBER_VIEWS.equals(sortParams) ? Sort.by(Sort.Direction.DESC, "MEMBER_VIEWS")
-                : Sort.by(Sort.Direction.DESC, "CREATED_AT");
-        return "Get Members List API!";
+        MemberSort sortParams = query.getSort() != null ? query.getSort() : MemberSort.createdAt;
+        Sort sort = MemberSort.memberViews.equals(sortParams) ? Sort.by(Sort.Direction.DESC, "memberViews")
+                : Sort.by(Sort.Direction.DESC, "createdAt");
+
+        PageRequest pageRequest = PageRequest.of(page - 1, limit, sort);
+
+        Page<Member> memberList = memberRepository.findMembersByFilters(
+                query.getMemberType(),
+                query.getMemberCategory(),
+                query.getMemberFeatured(),
+                query.getSearch(),
+                null,
+                false,
+                pageRequest);
+
+        Map<String, Object> result = new HashMap<>();
+        result.put("list", memberList.getContent());
+        result.put("total", memberList.getTotalElements());
+
+        return result;
     }
 
 }

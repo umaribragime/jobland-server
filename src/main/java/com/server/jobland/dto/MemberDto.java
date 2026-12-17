@@ -2,7 +2,9 @@ package com.server.jobland.dto;
 
 import com.server.jobland.lib.AppErrors;
 import com.server.jobland.lib.enums.CategoryType;
+import com.server.jobland.lib.enums.MemberFeatured;
 import com.server.jobland.lib.enums.MemberSort;
+import com.server.jobland.lib.enums.MemberStatus;
 import com.server.jobland.lib.enums.MemberType;
 
 import jakarta.validation.constraints.Min;
@@ -60,7 +62,11 @@ public class MemberDto {
 
         MemberType memberType;
 
-        CategoryType memCategory;
+        CategoryType memberCategory;
+
+        MemberFeatured memberFeatured;
+
+        MemberStatus memberStatus;
 
         String search;
 
