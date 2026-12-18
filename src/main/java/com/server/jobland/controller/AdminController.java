@@ -5,11 +5,14 @@ import java.util.Map;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.server.jobland.dto.AdminDto;
+import com.server.jobland.entity.Member;
 import com.server.jobland.service.MemberService;
 
 import jakarta.validation.Valid;
@@ -30,7 +33,9 @@ public class AdminController {
     }
 
     @PostMapping("/update/{id}")
-    public Object postMembersByAdmin() {
-        return "Post Members By Admin API";
+    public Object postMembersByAdmin(@PathVariable("id") String id,
+            @Valid @RequestBody AdminDto.AdminMemberUpdate body) {
+        Member result = memberService.updateMemberByAdmin(id, body);
+        return ResponseEntity.ok(result);
     }
 }

@@ -38,4 +38,11 @@ public class AdminDto {
 
     }
 
+    @Data
+    public static class AdminMemberUpdate {
+        MemberStatus memberStatus;
+        MemberType memberType;
+        MemberFeatured memberFeatured;
+    }
+
 }

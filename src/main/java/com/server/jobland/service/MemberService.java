@@ -142,12 +142,10 @@ public class MemberService {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN, AppErrors.DATA_NOT_FOUND);
         }
         AppUtils.copyNonNull(data, member);
-        memberRepository.save(member);
         return memberRepository.save(member);
     }
 
     /** ADMIN sevice **/
-
     public Map<String, Object> getMembersByAdmin(AdminDto.AdminInquiry query) {
         Integer page = query.getPage();
         Integer limit = query.getLimit();
@@ -173,6 +171,15 @@ public class MemberService {
         result.put("pages", memberList.getTotalPages());
 
         return result;
+    }
+
+    public Member updateMemberByAdmin(String id, AdminDto.AdminMemberUpdate data) {
+        Member member = memberRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, AppErrors.DATA_NOT_FOUND));
+
+        AppUtils.copyNonNull(data, member);
+
+        return memberRepository.save(member);
     }
 
 }
