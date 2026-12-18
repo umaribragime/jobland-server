@@ -65,8 +65,8 @@ public class MemberController {
     }
 
     @GetMapping("/list")
-    public ResponseEntity<Object> getMembers(@Valid MemberDto.MemberInquiry query) {
-        Object result = memberService.getMembers(query);
+    public ResponseEntity<Object> getMembers(@Valid MemberDto.MemberInquiry body) {
+        Object result = memberService.getMembers(body);
         return ResponseEntity.ok(result);
     }
 

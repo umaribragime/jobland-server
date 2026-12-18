@@ -11,6 +11,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
+import com.server.jobland.dto.AdminDto;
 import com.server.jobland.dto.MemberDto;
 import com.server.jobland.entity.Member;
 import com.server.jobland.lib.AppErrors;
@@ -143,6 +144,35 @@ public class MemberService {
         AppUtils.copyNonNull(data, member);
         memberRepository.save(member);
         return memberRepository.save(member);
+    }
+
+    /** ADMIN sevice **/
+
+    public Map<String, Object> getMembersByAdmin(AdminDto.AdminInquiry query) {
+        Integer page = query.getPage();
+        Integer limit = query.getLimit();
+
+        MemberSort sortParams = query.getSort() != null ? query.getSort() : MemberSort.createdAt;
+        Sort sort = MemberSort.memberViews.equals(sortParams) ? Sort.by(Sort.Direction.DESC, "memberViews")
+                : Sort.by(Sort.Direction.DESC, "createdAt");
+
+        PageRequest pageRequest = PageRequest.of(page - 1, limit, sort);
+
+        Page<Member> memberList = memberRepository.findMembersByFilters(
+                query.getMemberType(),
+                query.getMemberCategory(),
+                query.getMemberFeatured(),
+                query.getSearch(),
+                query.getMemberStatus(),
+                true,
+                pageRequest);
+
+        Map<String, Object> result = new HashMap<>();
+        result.put("list", memberList.getContent());
+        result.put("total", memberList.getTotalElements());
+        result.put("pages", memberList.getTotalPages());
+
+        return result;
     }
 
 }
