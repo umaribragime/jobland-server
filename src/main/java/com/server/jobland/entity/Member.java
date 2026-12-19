@@ -96,6 +96,6 @@ public class Member {
     private Integer activeJobs;
 
     @CreationTimestamp
-    @Column(updatable = false)
+    @Column(nullable = false, updatable = false)
     private LocalDateTime createdAt;
 }

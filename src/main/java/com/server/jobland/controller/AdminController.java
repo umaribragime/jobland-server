@@ -33,7 +33,7 @@ public class AdminController {
     }
 
     @PostMapping("/update/{id}")
-    public Object postMembersByAdmin(@PathVariable("id") String id,
+    public Object updateMemberByAdmin(@PathVariable("id") String id,
             @Valid @RequestBody AdminDto.AdminMemberUpdate body) {
         Member result = memberService.updateMemberByAdmin(id, body);
         return ResponseEntity.ok(result);
