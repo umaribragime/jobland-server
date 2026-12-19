@@ -43,7 +43,7 @@ public class Job {
     private String jobTitle;
 
     @Column(nullable = false, columnDefinition = "TEXT")
-    private String jpbDesc;
+    private String jobDesc;
 
     @Column(nullable = false, columnDefinition = "VARCHAR(20)")
     @Enumerated(EnumType.STRING)

@@ -106,6 +106,11 @@ public class MemberService {
         memberRepository.incrementMemberViews(memberId);
     }
 
+    @Transactional
+    public void updateActiveJobCounts(String memberId, int amount) {
+        memberRepository.updateActiveJobCounts(memberId, amount);
+    }
+
     public Map<String, Object> getMembers(MemberDto.MemberInquiry query) {
         Integer page = query.getPage();
         Integer limit = query.getLimit();
