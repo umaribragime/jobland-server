@@ -15,10 +15,12 @@ import jakarta.transaction.Transactional;
 public class ViewService {
     private final ViewRepository viewRepository;
     private final MemberService memberService;
+    private final JobService jobService;
 
-    public ViewService(ViewRepository viewRepository, @Lazy MemberService memberService) {
+    public ViewService(ViewRepository viewRepository, @Lazy MemberService memberService, @Lazy JobService jobService) {
         this.viewRepository = viewRepository;
         this.memberService = memberService;
+        this.jobService = jobService;
     }
 
     @Transactional
@@ -34,6 +36,7 @@ public class ViewService {
             switch (viewGroup) {
                 case ViewGroup.MEMBER:
                     memberService.updateMemberView(viewRefId);
+                    jobService.updateJobView(viewRefId);
                     break;
 
                 default:

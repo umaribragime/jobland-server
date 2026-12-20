@@ -17,6 +17,7 @@ import com.server.jobland.lib.AppErrors;
 import com.server.jobland.lib.AppUtils;
 import com.server.jobland.lib.enums.JobSort;
 import com.server.jobland.lib.enums.JobStatus;
+import com.server.jobland.lib.enums.ViewGroup;
 import com.server.jobland.repository.JobRepository;
 import com.server.jobland.security.SecurityUtils;
 
@@ -29,6 +30,7 @@ public class JobService {
     private final JobRepository jobRepository;
     private final SecurityUtils securityUtils;
     private final MemberService memberService;
+    private final ViewService viewService;
 
     public Map<String, Object> getJobs(JobDto.JobInquiry query) {
         Integer page = query.getPage();
@@ -56,6 +58,29 @@ public class JobService {
         result.put("total", jobList.getTotalElements());
         result.put("pages", jobList.getTotalPages());
         return result;
+    }
+
+    @Transactional
+    public Job getJob(String targetId) {
+        Job targetJob = jobRepository.findById(targetId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, AppErrors.DATA_NOT_FOUND));
+        if (targetJob.getJobStatus() != JobStatus.ACTIVE) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, AppErrors.DATA_NOT_FOUND);
+        }
+
+        if (securityUtils.isLoggedIn()) {
+            String visitorId = securityUtils.getCurrentUser().getId();
+            boolean existViews = viewService.recordView(visitorId, targetId, ViewGroup.MEMBER);
+            if (existViews) {
+                targetJob.setJobViews(targetJob.getJobViews() + 1);
+            }
+        }
+        return targetJob;
+    }
+
+    @Transactional
+    public void updateJobView(String jobId) {
+        jobRepository.incrementJobViews(jobId);
     }
 
     /** COMPANY service **/
