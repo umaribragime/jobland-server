@@ -23,16 +23,15 @@ public interface JobRepository extends JpaRepository<Job, String> {
     @Query("SELECT j FROM Job j WHERE " +
             "( " +
             "(:mode = 'ADMIN') OR " +
-            "(:mode = 'COMPANY' AND j.jobStatus != com.server.jobland.lib.enums.JobStatus.DELETE AND j.companyId = :currentCompanyId) OR "
+            "(:mode = 'COMPANY' AND j.jobStatus != com.server.jobland.lib.enums.JobStatus.DELETED AND j.companyId = :currentCompanyId) OR "
             +
-            "(:mode = 'PUBLIC' AND j.jobStatus = com.server.jobland.lib.enums.JobStatus.ACTIVE) " +
-            ") " +
+            "(:mode = 'PUBLIC' AND j.jobStatus = com.server.jobland.lib.enums.JobStatus.ACTIVE)) " +
             "AND (:jobType IS NULL OR j.jobType = :jobType) " +
             "AND (:jobCategory IS NULL OR j.jobCategory = :jobCategory) " +
             "AND (:jobLevel IS NULL OR j.jobLevel = :jobLevel) " +
             "AND (:jobCountry IS NULL OR j.jobCountry = :jobCountry) " +
             "AND (:jobStatus IS NULL OR j.jobStatus = :jobStatus) " +
-            "AND (:targetCompanyId IS NULL OR j.targetCompanyId = :targetCompanyId) " +
+            "AND (:targetCompanyId IS NULL OR j.companyId = :targetCompanyId) " +
             "AND (:search IS NULL OR LOWER(j.jobTitle) LIKE LOWER(CONCAT('%', :search, '%'))) ")
     Page<Job> findJobsByFilters(
             @Param("mode") String mode,
