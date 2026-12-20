@@ -3,6 +3,7 @@ package com.server.jobland.dto;
 import com.server.jobland.lib.enums.CategoryType;
 import com.server.jobland.lib.enums.Country;
 import com.server.jobland.lib.enums.JobLevel;
+import com.server.jobland.lib.enums.JobStatus;
 import com.server.jobland.lib.enums.JobType;
 
 import jakarta.validation.constraints.NotBlank;
@@ -41,6 +42,26 @@ public class CompanyDto {
         private String jobDeadline;
         @NotNull
         private CategoryType jobCategory;
+
+    }
+
+    @Data
+    public static class UpdateJob {
+        private String jobTitle;
+        private String jobDesc;
+        private JobType jobType;
+        private String jobRequirement;
+        private String jobExperties;
+        private Country jobCountry;
+        private String jobCity;
+        private String jobAdderses;
+        private String jobSalary;
+        private JobLevel jobLevel;
+        private String jobExperience;
+        private Double jobHourRate;
+        private String jobDeadline;
+        private CategoryType jobCategory;
+        private JobStatus jobStatus;
 
     }
 }

@@ -1,13 +1,22 @@
 package com.server.jobland.service;
 
+import java.util.HashMap;
+import java.util.Map;
+
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
 import com.server.jobland.dto.CompanyDto;
+import com.server.jobland.dto.JobDto;
 import com.server.jobland.entity.Job;
 import com.server.jobland.lib.AppErrors;
 import com.server.jobland.lib.AppUtils;
+import com.server.jobland.lib.enums.JobSort;
+import com.server.jobland.lib.enums.JobStatus;
 import com.server.jobland.repository.JobRepository;
 import com.server.jobland.security.SecurityUtils;
 
@@ -21,6 +30,35 @@ public class JobService {
     private final SecurityUtils securityUtils;
     private final MemberService memberService;
 
+    public Map<String, Object> getJobs(JobDto.JobInquiry query) {
+        Integer page = query.getPage();
+        Integer limit = query.getLimit();
+
+        JobSort sortParams = query.getJobSort() != null ? query.getJobSort() : JobSort.createdAt;
+        Sort sort = JobSort.jobViews.equals(sortParams) ? Sort.by(Sort.Direction.DESC, "jobViews")
+                : Sort.by(Sort.Direction.DESC, "createdAt");
+
+        PageRequest pageRequest = PageRequest.of(page - 1, limit, sort);
+        Page<Job> jobList = jobRepository.findJobsByFilters(
+                "PUBLIC",
+                null,
+                query.getJobType(),
+                query.getJobCategory(),
+                query.getJobLevel(),
+                query.getJobCountry(),
+                null,
+                query.getCompanyId(),
+                query.getSearch(),
+                pageRequest);
+
+        Map<String, Object> result = new HashMap<>();
+        result.put("list", jobList.getContent());
+        result.put("total", jobList.getTotalElements());
+        result.put("pages", jobList.getTotalPages());
+        return result;
+    }
+
+    /** COMPANY service **/
     @Transactional
     public Job createJob(CompanyDto.JobCreate data) {
         try {
@@ -37,5 +75,25 @@ public class JobService {
         } catch (Exception e) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, AppErrors.FAILED_TO_CREATE);
         }
+    }
+
+    @Transactional
+    public Job updateJob(String id, CompanyDto.UpdateJob data) {
+        String companyId = securityUtils.getCurrentUser().getId();
+        Job job = jobRepository.findByIdAndCompanyId(id, companyId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, AppErrors.DATA_NOT_FOUND));
+
+        JobStatus oldStatus = job.getJobStatus();
+        AppUtils.copyNonNull(data, job);
+        JobStatus newStatus = job.getJobStatus();
+
+        if (oldStatus != newStatus) {
+            if (oldStatus == JobStatus.ACTIVE) {
+                memberService.updateActiveJobCounts(companyId, -1);
+            } else if (newStatus == JobStatus.ACTIVE) {
+                memberService.updateActiveJobCounts(companyId, 1);
+            }
+        }
+        return jobRepository.save(job);
     }
 }

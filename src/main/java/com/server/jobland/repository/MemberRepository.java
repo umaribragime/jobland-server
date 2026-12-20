@@ -29,7 +29,7 @@ public interface MemberRepository extends JpaRepository<Member, String> {
         void updateActiveJobCounts(@Param("memberId") String id, @Param("amount") int amount);
 
         @Query("SELECT m FROM Member m WHERE " +
-                        "(:isAdmin = true OR (m.memberStatus = com.server.jobland.lib.enums.MemberStatus.ACTIVE AND m.memberType != com.server.jobland.lib.enums.MemberType.ADMIN))"
+                        "(:isAdmin = true OR (m.memberStatus = com.server.jobland.lib.enums.MemberStatus.ACTIVE AND m.memberType != com.server.jobland.lib.enums.MemberType.ADMIN)) "
                         +
                         "AND (:memberType IS NULL OR m.memberType = :memberType) " +
                         "AND (:memberCategory IS NULL OR m.memberCategory = :memberCategory) " +
