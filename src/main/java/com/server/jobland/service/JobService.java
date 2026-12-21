@@ -85,6 +85,37 @@ public class JobService {
         jobRepository.incrementJobViews(jobId);
     }
 
+    public Map<String, Object> companyJobsInquiry(CompanyDto.CompanyJobsInquiry query) {
+        Integer page = query.getPage();
+        Integer limit = query.getLimit();
+        String companyId = securityUtils.getCurrentUser().getId();
+
+        JobSort sortParams = query.getJobSort() != null ? query.getJobSort() : JobSort.createdAt;
+        Sort sort = JobSort.jobViews.equals(sortParams) ? Sort.by(Sort.Direction.DESC, "jobViews")
+                : Sort.by(Sort.Direction.DESC, "createdAt");
+
+        PageRequest pageRequest = PageRequest.of(page - 1, limit, sort);
+
+        Page<Job> jobList = jobRepository.findJobsByFilters(
+                "COMPANY",
+                companyId,
+                query.getJobType(),
+                query.getJobCategory(),
+                query.getJobLevel(),
+                query.getJobCountry(),
+                query.getJobStatus(),
+                null,
+                query.getSearch(),
+                pageRequest);
+
+        Map<String, Object> result = new HashMap<>();
+        result.put("list", jobList.getContent());
+        result.put("total", jobList.getTotalElements());
+        result.put("pages", jobList.getTotalPages());
+
+        return result;
+    }
+
     /** COMPANY service **/
     @Transactional
     public Job createJob(CompanyDto.JobCreate data) {

@@ -3,9 +3,11 @@ package com.server.jobland.dto;
 import com.server.jobland.lib.enums.CategoryType;
 import com.server.jobland.lib.enums.Country;
 import com.server.jobland.lib.enums.JobLevel;
+import com.server.jobland.lib.enums.JobSort;
 import com.server.jobland.lib.enums.JobStatus;
 import com.server.jobland.lib.enums.JobType;
 
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
@@ -64,4 +66,34 @@ public class CompanyDto {
         private JobStatus jobStatus;
 
     }
+
+    @Data
+    public static class CompanyJobsInquiry {
+
+        @NotNull
+        @Min(1)
+        Integer page;
+
+        @NotNull
+        @Min(1)
+        Integer limit;
+
+        String companyId;
+
+        JobType jobType;
+
+        CategoryType jobCategory;
+
+        JobLevel jobLevel;
+
+        Country jobCountry;
+
+        JobStatus jobStatus;
+
+        String search;
+
+        JobSort jobSort;
+
+    }
+
 }

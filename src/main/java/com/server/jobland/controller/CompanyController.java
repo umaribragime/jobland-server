@@ -3,6 +3,7 @@ package com.server.jobland.controller;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -32,6 +33,13 @@ public class CompanyController {
     @PostMapping("/job/update/{id}")
     public ResponseEntity<Object> updateJob(@PathVariable String id, @Valid @RequestBody CompanyDto.UpdateJob body) {
         Job result = jobService.updateJob(id, body);
+        return ResponseEntity.ok(result);
+    }
+
+    @GetMapping("/job/list")
+    public ResponseEntity<Object> companyJobsInquiry(@Valid CompanyDto.CompanyJobsInquiry body) {
+        Object result = jobService.companyJobsInquiry(body);
+
         return ResponseEntity.ok(result);
     }
 }
