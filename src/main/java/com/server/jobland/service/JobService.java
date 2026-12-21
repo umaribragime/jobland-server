@@ -70,10 +70,12 @@ public class JobService {
 
         if (securityUtils.isLoggedIn()) {
             String visitorId = securityUtils.getCurrentUser().getId();
-            boolean existViews = viewService.recordView(visitorId, targetId, ViewGroup.MEMBER);
+            boolean existViews = viewService.recordView(visitorId, targetId, ViewGroup.JOB);
             if (existViews) {
                 targetJob.setJobViews(targetJob.getJobViews() + 1);
             }
+
+            // TODO: Me Appllied
         }
         return targetJob;
     }

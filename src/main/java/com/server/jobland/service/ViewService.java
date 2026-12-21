@@ -36,6 +36,8 @@ public class ViewService {
             switch (viewGroup) {
                 case ViewGroup.MEMBER:
                     memberService.updateMemberView(viewRefId);
+                    break;
+                case ViewGroup.JOB:
                     jobService.updateJobView(viewRefId);
                     break;
 
