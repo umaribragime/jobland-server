@@ -37,9 +37,15 @@ public class CompanyController {
     }
 
     @GetMapping("/job/list")
-    public ResponseEntity<Object> companyJobsInquiry(@Valid CompanyDto.CompanyJobsInquiry body) {
-        Object result = jobService.companyJobsInquiry(body);
+    public ResponseEntity<Object> getCompanyJobs(@Valid CompanyDto.CompanyJobsInquiry body) {
+        Object result = jobService.getCompanyJobs(body);
 
+        return ResponseEntity.ok(result);
+    }
+
+    @GetMapping("/job/{id}")
+    public ResponseEntity<Object> getCompanyJob(@PathVariable String id) {
+        Job result = jobService.getCompanyJob(id);
         return ResponseEntity.ok(result);
     }
 }

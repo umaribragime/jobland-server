@@ -28,7 +28,7 @@ public class JobController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Object> getMember(@PathVariable String id) {
+    public ResponseEntity<Object> getJob(@PathVariable String id) {
         Job result = jobService.getJob(id);
         return ResponseEntity.ok(result);
     }
