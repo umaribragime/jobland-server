@@ -151,7 +151,7 @@ public class MemberService {
     }
 
     /** ADMIN sevice **/
-    public Map<String, Object> getMembersByAdmin(AdminDto.AdminInquiry query) {
+    public Map<String, Object> getMembersByAdmin(AdminDto.MembersInquiryByAdmin query) {
         Integer page = query.getPage();
         Integer limit = query.getLimit();
 
@@ -178,7 +178,7 @@ public class MemberService {
         return result;
     }
 
-    public Member updateMemberByAdmin(String id, AdminDto.AdminMemberUpdate data) {
+    public Member updateMemberByAdmin(String id, AdminDto.MemberUpdateByAdmin data) {
         Member member = memberRepository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, AppErrors.DATA_NOT_FOUND));
 

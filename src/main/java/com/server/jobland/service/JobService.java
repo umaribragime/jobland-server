@@ -10,6 +10,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
+import com.server.jobland.dto.AdminDto;
 import com.server.jobland.dto.CompanyDto;
 import com.server.jobland.dto.JobDto;
 import com.server.jobland.entity.Job;
@@ -165,4 +166,52 @@ public class JobService {
         return targetJob;
     }
 
+    // ** ADMIN **//
+    public Map<String, Object> getJobsByAdmin(AdminDto.JobsInquiryByAdmin query) {
+        Integer page = query.getPage();
+        Integer limit = query.getLimit();
+
+        JobSort sortParams = query.getJobSort() != null ? query.getJobSort() : JobSort.createdAt;
+        Sort sort = JobSort.jobViews.equals(sortParams) ? Sort.by(Sort.Direction.DESC, "jobViews")
+                : Sort.by(Sort.Direction.DESC, "createdAt");
+
+        PageRequest pageRequest = PageRequest.of(page - 1, limit, sort);
+
+        Page<Job> jobList = jobRepository.findJobsByFilters(
+                "ADMIN",
+                null,
+                query.getJobType(),
+                query.getJobCategory(),
+                query.getJobLevel(),
+                query.getJobCountry(),
+                query.getJobStatus(),
+                query.getCompanyId(),
+                query.getSearch(),
+                pageRequest);
+
+        Map<String, Object> result = new HashMap<>();
+        result.put("list", jobList.getContent());
+        result.put("total", jobList.getTotalElements());
+        result.put("pages", jobList.getTotalPages());
+
+        return result;
+    }
+
+    public Job updateJobByAdmin(String id, AdminDto.JobUpdateByAdmin data) {
+        Job job = jobRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, AppErrors.DATA_NOT_FOUND));
+
+        JobStatus oldStatus = job.getJobStatus();
+        AppUtils.copyNonNull(data, job);
+        JobStatus newStatus = job.getJobStatus();
+
+        if (oldStatus != newStatus) {
+            if (oldStatus == JobStatus.ACTIVE) {
+                memberService.updateActiveJobCounts(job.getCompanyId(), -1);
+            } else if (newStatus == JobStatus.ACTIVE) {
+                memberService.updateActiveJobCounts(job.getCompanyId(), 1);
+            }
+        }
+        return jobRepository.save(job);
+    }
 }

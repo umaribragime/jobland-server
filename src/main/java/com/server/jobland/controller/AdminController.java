@@ -12,7 +12,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.server.jobland.dto.AdminDto;
+import com.server.jobland.entity.Job;
 import com.server.jobland.entity.Member;
+import com.server.jobland.service.JobService;
 import com.server.jobland.service.MemberService;
 
 import jakarta.validation.Valid;
@@ -25,17 +27,32 @@ import lombok.RequiredArgsConstructor;
 public class AdminController {
 
     private final MemberService memberService;
+    private final JobService jobService;
 
-    @GetMapping("/list")
-    public ResponseEntity<Object> getMembersByAdmin(@Valid AdminDto.AdminInquiry body) {
+    @GetMapping("/member/list")
+    public ResponseEntity<Object> getMembersByAdmin(@Valid AdminDto.MembersInquiryByAdmin body) {
         Map<String, Object> result = memberService.getMembersByAdmin(body);
         return ResponseEntity.ok(result);
     }
 
-    @PostMapping("/update/{id}")
+    @PostMapping("/member/update/{id}")
     public Object updateMemberByAdmin(@PathVariable("id") String id,
-            @Valid @RequestBody AdminDto.AdminMemberUpdate body) {
+            @Valid @RequestBody AdminDto.MemberUpdateByAdmin body) {
         Member result = memberService.updateMemberByAdmin(id, body);
+        return ResponseEntity.ok(result);
+    }
+
+    @GetMapping("/job/list")
+    public ResponseEntity<Object> getJobsByAdmin(@Valid AdminDto.JobsInquiryByAdmin body) {
+        Map<String, Object> result = jobService.getJobsByAdmin(body);
+        return ResponseEntity.ok(result);
+    }
+
+    @PostMapping("/job/update/{id}")
+    public ResponseEntity<Job> updateJobByAdmin(
+            @Valid AdminDto.JobUpdateByAdmin body,
+            @PathVariable("id") String id) {
+        Job result = jobService.updateJobByAdmin(id, body);
         return ResponseEntity.ok(result);
     }
 }
