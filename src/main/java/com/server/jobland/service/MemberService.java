@@ -1,6 +1,7 @@
 package com.server.jobland.service;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 import org.springframework.data.domain.Page;
@@ -13,6 +14,7 @@ import org.springframework.web.server.ResponseStatusException;
 
 import com.server.jobland.dto.AdminDto;
 import com.server.jobland.dto.MemberDto;
+import com.server.jobland.entity.Background;
 import com.server.jobland.entity.Member;
 import com.server.jobland.lib.AppErrors;
 import com.server.jobland.lib.AppUtils;
@@ -34,6 +36,7 @@ public class MemberService {
     private final PasswordEncoder passwordEncoder;
     private final SecurityUtils securityUtils;
     private final ViewService viewService;
+    private final BackgroundService backgroundService;
 
     public Member signup(MemberDto.Signup data) {
         if (data.getMemberType() == MemberType.ADMIN) {
@@ -96,7 +99,10 @@ public class MemberService {
             if (existView) {
                 targetMember.setMemberViews(targetMember.getMemberViews() + 1);
             }
-
+        }
+        if (targetMember.getMemberType() == MemberType.CANDIDATE) {
+            List<Background> backgrounds = backgroundService.getMemberBacks(targetId);
+            targetMember.setMemberBackground(backgrounds);
         }
         return targetMember;
     }

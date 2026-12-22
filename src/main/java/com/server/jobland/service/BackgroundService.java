@@ -59,6 +59,11 @@ public class BackgroundService {
         return result;
     }
 
+    public List<Background> getMemberBacks(String memberId) {
+        List<Background> result = backgroundRepository.findByMemberId(memberId);
+        return result;
+    }
+
     public Map<String, Boolean> deleteBack(String id) {
         String memberId = securityUtils.getCurrentUser().getId();
 
@@ -68,4 +73,5 @@ public class BackgroundService {
         backgroundRepository.delete(back);
         return Map.of("success", true);
     }
+
 }
