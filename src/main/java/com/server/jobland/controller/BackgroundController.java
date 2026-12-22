@@ -3,6 +3,7 @@ package com.server.jobland.controller;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -37,4 +38,18 @@ public class BackgroundController {
         Background result = backgroundService.updateBack(id, body);
         return ResponseEntity.ok(result);
     }
+
+    @GetMapping("/list")
+    public ResponseEntity<Object> getMyBacks() {
+        Object result = backgroundService.getMyBacks();
+        return ResponseEntity.ok(result);
+    }
+
+    @PostMapping("/delete/{id}")
+    public ResponseEntity<Object> deleteBack(@PathVariable("id") String id) {
+
+        Object result = backgroundService.deleteBack(id);
+        return ResponseEntity.ok(result);
+    }
+
 }

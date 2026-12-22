@@ -1,5 +1,8 @@
 package com.server.jobland.service;
 
+import java.util.List;
+import java.util.Map;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
@@ -47,5 +50,22 @@ public class BackgroundService {
         AppUtils.copyNonNull(data, back);
         return backgroundRepository.save(back);
 
+    }
+
+    public List<Background> getMyBacks() {
+        String memberId = securityUtils.getCurrentUser().getId();
+        List<Background> result = backgroundRepository.findByMemberId(memberId);
+
+        return result;
+    }
+
+    public Map<String, Boolean> deleteBack(String id) {
+        String memberId = securityUtils.getCurrentUser().getId();
+
+        Background back = backgroundRepository.findByIdAndMemberId(id, memberId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, AppErrors.DATA_NOT_FOUND));
+
+        backgroundRepository.delete(back);
+        return Map.of("success", true);
     }
 }
