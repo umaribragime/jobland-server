@@ -9,5 +9,7 @@ import com.server.jobland.entity.Application;
 
 @Repository
 public interface ApplicationRepository extends JpaRepository<Application, String> {
-    Optional<Application> findByJobIdAndCandidateId(String jobId, String candidateId);
+    Boolean existsByJobIdAndCandidateId(String jobId, String candidateId);
+
+    Optional<Application> findByIdAndCandidateId(String id, String candidateId);
 }

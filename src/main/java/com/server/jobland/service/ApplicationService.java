@@ -1,15 +1,18 @@
 package com.server.jobland.service;
 
 import java.util.Map;
-import java.util.Optional;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
+import com.server.jobland.dto.ApplicationDto;
 import com.server.jobland.entity.Application;
 import com.server.jobland.entity.Job;
 import com.server.jobland.lib.AppErrors;
+import com.server.jobland.lib.enums.ApplicationStatus;
+import com.server.jobland.lib.enums.MemberType;
 import com.server.jobland.repository.ApplicationRepository;
 import com.server.jobland.security.SecurityUtils;
 
@@ -22,20 +25,41 @@ public class ApplicationService {
     private final SecurityUtils securityUtils;
     private final JobService jobService;
 
-    public Map<String, Boolean> submitApplication(String id) {
-        Job job = jobService.getJob(id);
+    @Transactional
+    public Object submitApplication(ApplicationDto.SubmitApplication data) {
+        Job job = jobService.getJob(data.getJobId());
         String candidateId = securityUtils.getCurrentUser().getId();
-        Optional<Application> existApplication = applicationRepository.findByJobIdAndCandidateId(id, candidateId);
-        if (!existApplication.isPresent()) {
+        Boolean exists = applicationRepository.existsByJobIdAndCandidateId(job.getId(), candidateId);
+        Boolean isCandidate = securityUtils.getCurrentUser().getMemberType() == MemberType.CANDIDATE ? true : false;
+
+        if (exists) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, AppErrors.EXISTING_RECORD);
+        } else if (!isCandidate) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, AppErrors.ACCESS_DENIED);
+        }
+        try {
             Application newApplication = new Application();
             newApplication.setCompanyId(job.getCompanyId());
-            newApplication.setJobId(id);
+            newApplication.setJobId(job.getId());
             newApplication.setCandidateId(candidateId);
             applicationRepository.save(newApplication);
-            return Map.of("Application submitted", true);
-        } else {
-            throw new ResponseStatusException(HttpStatus.CONFLICT, AppErrors.EXISTING_RECORD);
+            return applicationRepository.save(newApplication);
+        } catch (Exception e) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, AppErrors.FAILED_TO_CREATE);
         }
+    }
 
+    @Transactional
+    public Map<String, Boolean> deleteApplication(String id) {
+        String candidateId = securityUtils.getCurrentUser().getId();
+        Application application = applicationRepository.findByIdAndCandidateId(id, candidateId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, AppErrors.DATA_NOT_FOUND));
+        if (application.getApplicationStatus() != ApplicationStatus.SUBMITTED || application
+                .getApplicationStatus() != ApplicationStatus.VIEWED) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, AppErrors.CANNOT_DELETE_APPLICATION);
+
+        }
+        applicationRepository.delete(application);
+        return Map.of("success", true);
     }
 }

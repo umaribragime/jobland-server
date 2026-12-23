@@ -12,4 +12,5 @@ public class AppErrors {
     public static final String DATA_NOT_FOUND = "data not found!";
     public static final String FAILED_TO_CREATE = "failed to create, try again!";
     public static final String EXISTING_RECORD = "a record already exists";
+    public static final String CANNOT_DELETE_APPLICATION = "you can only delete applcations that are in SUBMITTED and VIEWED status";
 }
