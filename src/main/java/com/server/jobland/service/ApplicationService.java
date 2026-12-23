@@ -1,7 +1,11 @@
 package com.server.jobland.service;
 
+import java.util.HashMap;
 import java.util.Map;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -54,12 +58,33 @@ public class ApplicationService {
         String candidateId = securityUtils.getCurrentUser().getId();
         Application application = applicationRepository.findByIdAndCandidateId(id, candidateId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, AppErrors.DATA_NOT_FOUND));
-        if (application.getApplicationStatus() != ApplicationStatus.SUBMITTED || application
+        if (application.getApplicationStatus() != ApplicationStatus.SUBMITTED && application
                 .getApplicationStatus() != ApplicationStatus.VIEWED) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, AppErrors.CANNOT_DELETE_APPLICATION);
 
         }
         applicationRepository.delete(application);
         return Map.of("success", true);
+    }
+
+    public Map<String, Object> getApplications(ApplicationDto.ApplicationInquiry query) {
+        Integer page = query.getPage();
+        Integer limit = query.getLimit();
+        String candidateId = securityUtils.getCurrentUser().getId();
+
+        Sort sort = Sort.by(Sort.Direction.DESC, "createdAt");
+        PageRequest pageRequest = PageRequest.of(page - 1, limit, sort);
+
+        Page<Application> applicationList = applicationRepository.findApplicationByFilters(
+                candidateId,
+                query.getApplicationStatus(),
+                pageRequest);
+
+        Map<String, Object> result = new HashMap<>();
+        result.put("list", applicationList.getContent());
+        result.put("total", applicationList.getTotalElements());
+        result.put("pages", applicationList.getTotalPages());
+
+        return result;
     }
 }

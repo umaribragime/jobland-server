@@ -3,6 +3,7 @@ package com.server.jobland.controller;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -32,6 +33,12 @@ public class ApplicationController {
     public ResponseEntity<Object> deleteApplication(@PathVariable("id") String id) {
         Object result = applicationService.deleteApplication(id);
 
+        return ResponseEntity.ok(result);
+    }
+
+    @GetMapping("/list")
+    public ResponseEntity<Object> getApplications(@Valid ApplicationDto.ApplicationInquiry body) {
+        Object result = applicationService.getApplications(body);
         return ResponseEntity.ok(result);
     }
 
