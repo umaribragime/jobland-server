@@ -7,6 +7,7 @@ import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.DynamicInsert;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.server.jobland.lib.enums.CategoryType;
 import com.server.jobland.lib.enums.Country;
 import com.server.jobland.lib.enums.MemberFeatured;
@@ -30,6 +31,7 @@ import lombok.Setter;
 @Entity
 @DynamicInsert
 @Table(name = "Members")
+@JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })
 public class Member {
 
     @Id

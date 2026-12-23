@@ -5,6 +5,7 @@ import java.time.LocalDateTime;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.DynamicInsert;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.server.jobland.lib.enums.ViewGroup;
 
 import jakarta.persistence.Column;
@@ -23,6 +24,7 @@ import lombok.Setter;
 @Entity
 @DynamicInsert
 @Table(name = "Views")
+@JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })
 public class View {
 
     @Id

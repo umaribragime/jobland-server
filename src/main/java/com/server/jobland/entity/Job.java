@@ -5,6 +5,7 @@ import java.time.LocalDateTime;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.DynamicInsert;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.server.jobland.lib.enums.CategoryType;
 import com.server.jobland.lib.enums.Country;
 import com.server.jobland.lib.enums.JobLevel;
@@ -30,6 +31,7 @@ import lombok.Setter;
 @Entity
 @DynamicInsert
 @Table(name = "Jobs")
+@JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })
 public class Job {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)

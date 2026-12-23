@@ -5,6 +5,7 @@ import java.time.LocalDateTime;
 
 import org.hibernate.annotations.CreationTimestamp;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.server.jobland.lib.enums.BackgroundType;
 
 import jakarta.persistence.Column;
@@ -22,6 +23,7 @@ import lombok.Setter;
 @Setter
 @Entity
 @Table(name = "Backgrounds")
+@JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })
 public class Background {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
