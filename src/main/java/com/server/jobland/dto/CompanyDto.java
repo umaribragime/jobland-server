@@ -1,5 +1,6 @@
 package com.server.jobland.dto;
 
+import com.server.jobland.lib.enums.ApplicationStatus;
 import com.server.jobland.lib.enums.CategoryType;
 import com.server.jobland.lib.enums.Country;
 import com.server.jobland.lib.enums.JobLevel;
@@ -96,4 +97,21 @@ public class CompanyDto {
 
     }
 
+    @Data
+    public static class CompanyApplicationsInquiry {
+
+        @NotNull
+        @Min(1)
+        Integer page;
+
+        @NotNull
+        @Min(1)
+        Integer limit;
+
+        @NotBlank
+        String jobId;
+
+        ApplicationStatus applicationStatus;
+
+    }
 }

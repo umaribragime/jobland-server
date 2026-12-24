@@ -14,15 +14,37 @@ import com.server.jobland.lib.enums.ApplicationStatus;
 
 @Repository
 public interface ApplicationRepository extends JpaRepository<Application, String> {
-    Boolean existsByJobIdAndCandidateId(String jobId, String candidateId);
+        Boolean existsByJobIdAndCandidateId(String jobId, String candidateId);
 
-    Optional<Application> findByIdAndCandidateId(String id, String candidateId);
+        Optional<Application> findByIdAndCandidateId(String id, String candidateId);
 
-    @Query("SELECT a FROM Application a WHERE " +
-            "(:cadidateId IS NULL OR a.candidateId = :cadidateId) AND " +
-            "(:applicationStatus IS NULL OR a.applicationStatus = :applicationStatus)")
-    Page<Application> findApplicationByFilters(
-            @Param("cadidateId") String cadidateId,
-            @Param("applicationStatus") ApplicationStatus applicationStatus,
-            Pageable pageable);
+        @Query("SELECT a FROM Application a WHERE " +
+                        "(:cadidateId IS NULL OR a.candidateId = :cadidateId) AND " +
+                        "(:applicationStatus IS NULL OR a.applicationStatus = :applicationStatus)")
+        Page<Application> findApplicationByFilters(
+                        @Param("cadidateId") String cadidateId,
+                        @Param("applicationStatus") ApplicationStatus applicationStatus,
+                        Pageable pageable);
+
+        @Query(value = "SELECT a FROM Application a " +
+                        "JOIN FETCH a.candidate c " +
+                        "JOIN FETCH a.job j " +
+                        "WHERE a.companyId = :companyId " +
+                        "AND (:jobId IS NULL OR a.jobId = :jobId ) " +
+                        "AND (:status IS NULL OR a.applicationStatus = :status)", countQuery = "SELECT COUNT(a) FROM Application a "
+                                        +
+                                        "WHERE a.companyId = :companyId " +
+                                        "AND (:jobId IS NULL OR a.jobId = :jobId) " +
+                                        "AND (:status IS NULL OR a.applicationStatus = :status)")
+        Page<Application> findCompanyApplications(
+                        @Param("companyId") String companyId,
+                        @Param("jobId") String jobId,
+                        @Param("status") ApplicationStatus status,
+                        Pageable pageable);
+
+        long countByJobIdAndCompanyId(String jobId, String companyId);
+
+        long countByJobIdAndCompanyIdAndApplicationStatus(
+                        String jobId, String companyId, ApplicationStatus applicationStatus);
+
 }

@@ -19,6 +19,7 @@ import com.server.jobland.lib.AppUtils;
 import com.server.jobland.lib.enums.JobSort;
 import com.server.jobland.lib.enums.JobStatus;
 import com.server.jobland.lib.enums.ViewGroup;
+import com.server.jobland.repository.ApplicationRepository;
 import com.server.jobland.repository.JobRepository;
 import com.server.jobland.security.SecurityUtils;
 
@@ -29,6 +30,7 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class JobService {
     private final JobRepository jobRepository;
+    private final ApplicationRepository applicationRepository;
     private final SecurityUtils securityUtils;
     private final MemberService memberService;
     private final ViewService viewService;
@@ -152,7 +154,6 @@ public class JobService {
         result.put("list", jobList.getContent());
         result.put("total", jobList.getTotalElements());
         result.put("pages", jobList.getTotalPages());
-
         return result;
     }
 
@@ -214,4 +215,5 @@ public class JobService {
         }
         return jobRepository.save(job);
     }
+
 }

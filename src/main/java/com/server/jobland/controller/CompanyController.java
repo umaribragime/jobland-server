@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.server.jobland.dto.CompanyDto;
 import com.server.jobland.entity.Job;
+import com.server.jobland.service.ApplicationService;
 import com.server.jobland.service.JobService;
 
 import jakarta.validation.Valid;
@@ -23,6 +24,7 @@ import lombok.RequiredArgsConstructor;
 @PreAuthorize("hasRole('COMPANY')")
 public class CompanyController {
     private final JobService jobService;
+    private final ApplicationService applicationService;
 
     @PostMapping("/job/create")
     public ResponseEntity<Object> createJob(@Valid @RequestBody CompanyDto.JobCreate body) {
@@ -46,6 +48,12 @@ public class CompanyController {
     @GetMapping("/job/{id}")
     public ResponseEntity<Object> getCompanyJob(@PathVariable String id) {
         Job result = jobService.getCompanyJob(id);
+        return ResponseEntity.ok(result);
+    }
+
+    @GetMapping("/application/list")
+    public ResponseEntity<Object> getJobApplications(@Valid CompanyDto.CompanyApplicationsInquiry body) {
+        Object result = applicationService.getJobApplications(body);
         return ResponseEntity.ok(result);
     }
 }
