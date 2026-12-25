@@ -23,6 +23,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -101,5 +102,9 @@ public class Job {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "companyId", insertable = false, updatable = false)
     private Member company;
+
+    @Transient
+    @JsonIgnoreProperties({ "company", "candidate", "job" })
+    private Application meApplied;
 
 }

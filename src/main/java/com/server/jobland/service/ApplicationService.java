@@ -2,6 +2,7 @@ package com.server.jobland.service;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Optional;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -129,4 +130,7 @@ public class ApplicationService {
         return applicationRepository.save(application);
     }
 
+    public Optional<Application> findByCandidateIdAndJobId(String candidateId, String jobId) {
+        return applicationRepository.findByCandidateIdAndJobId(candidateId, jobId);
+    }
 }

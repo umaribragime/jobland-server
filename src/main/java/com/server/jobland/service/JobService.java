@@ -3,6 +3,7 @@ package com.server.jobland.service;
 import java.util.HashMap;
 import java.util.Map;
 
+import org.springframework.context.annotation.Lazy;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
@@ -23,15 +24,23 @@ import com.server.jobland.repository.JobRepository;
 import com.server.jobland.security.SecurityUtils;
 
 import jakarta.transaction.Transactional;
-import lombok.RequiredArgsConstructor;
 
 @Service
-@RequiredArgsConstructor
 public class JobService {
     private final JobRepository jobRepository;
     private final SecurityUtils securityUtils;
     private final MemberService memberService;
     private final ViewService viewService;
+    private final ApplicationService applicationService;
+
+    public JobService(JobRepository jobRepository, SecurityUtils securityUtils, MemberService memberService,
+            ViewService viewService, @Lazy ApplicationService applicationService) {
+        this.jobRepository = jobRepository;
+        this.securityUtils = securityUtils;
+        this.memberService = memberService;
+        this.viewService = viewService;
+        this.applicationService = applicationService;
+    }
 
     public Map<String, Object> getJobs(JobDto.JobInquiry query) {
         Integer page = query.getPage();
@@ -77,6 +86,9 @@ public class JobService {
             }
 
             // TODO: Me Appllied
+            applicationService.findByCandidateIdAndJobId(visitorId, targetId).ifPresent(app -> {
+                targetJob.setMeApplied(app);
+            });
         }
         return targetJob;
     }

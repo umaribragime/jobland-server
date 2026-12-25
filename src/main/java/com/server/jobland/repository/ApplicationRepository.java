@@ -49,4 +49,6 @@ public interface ApplicationRepository extends JpaRepository<Application, String
         long countByJobIdAndCompanyIdAndApplicationStatus(
                         String jobId, String companyId, ApplicationStatus applicationStatus);
 
+        Optional<Application> findByCandidateIdAndJobId(String candidateId, String jobId);
+
 }
