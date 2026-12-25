@@ -18,6 +18,8 @@ public interface ApplicationRepository extends JpaRepository<Application, String
 
         Optional<Application> findByIdAndCandidateId(String id, String candidateId);
 
+        Optional<Application> findByIdAndCompanyId(String id, String companyId);
+
         @Query("SELECT a FROM Application a WHERE " +
                         "(:cadidateId IS NULL OR a.candidateId = :cadidateId) AND " +
                         "(:applicationStatus IS NULL OR a.applicationStatus = :applicationStatus)")

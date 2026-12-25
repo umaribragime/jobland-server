@@ -118,4 +118,15 @@ public class ApplicationService {
         result.put("stats", stats);
         return result;
     }
+
+    @Transactional
+    public Application updateApplicationStatus(String id, ApplicationDto.UpdateStatus data) {
+        String companyId = securityUtils.getCurrentUser().getId();
+        Application application = applicationRepository.findByIdAndCompanyId(id, companyId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, AppErrors.DATA_NOT_FOUND));
+
+        application.setApplicationStatus(data.getApplicationStatus());
+        return applicationRepository.save(application);
+    }
+
 }

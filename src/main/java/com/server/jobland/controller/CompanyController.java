@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.server.jobland.dto.ApplicationDto;
 import com.server.jobland.dto.CompanyDto;
 import com.server.jobland.entity.Job;
 import com.server.jobland.service.ApplicationService;
@@ -33,7 +34,8 @@ public class CompanyController {
     }
 
     @PostMapping("/job/update/{id}")
-    public ResponseEntity<Object> updateJob(@PathVariable String id, @Valid @RequestBody CompanyDto.UpdateJob body) {
+    public ResponseEntity<Object> updateJob(@PathVariable("id") String id,
+            @Valid @RequestBody CompanyDto.UpdateJob body) {
         Job result = jobService.updateJob(id, body);
         return ResponseEntity.ok(result);
     }
@@ -46,7 +48,7 @@ public class CompanyController {
     }
 
     @GetMapping("/job/{id}")
-    public ResponseEntity<Object> getCompanyJob(@PathVariable String id) {
+    public ResponseEntity<Object> getCompanyJob(@PathVariable("id") String id) {
         Job result = jobService.getCompanyJob(id);
         return ResponseEntity.ok(result);
     }
@@ -54,6 +56,13 @@ public class CompanyController {
     @GetMapping("/application/list")
     public ResponseEntity<Object> getJobApplications(@Valid CompanyDto.CompanyApplicationsInquiry body) {
         Object result = applicationService.getJobApplications(body);
+        return ResponseEntity.ok(result);
+    }
+
+    @PostMapping("/application/update/{id}")
+    public ResponseEntity<Object> updateApplicationStatus(@PathVariable("id") String id,
+            @Valid @RequestBody ApplicationDto.UpdateStatus body) {
+        Object result = applicationService.updateApplicationStatus(id, body);
         return ResponseEntity.ok(result);
     }
 }

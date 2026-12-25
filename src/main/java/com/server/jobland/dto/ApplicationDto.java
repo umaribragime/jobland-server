@@ -26,4 +26,9 @@ public class ApplicationDto {
         private ApplicationStatus applicationStatus;
     }
 
+    @Data
+    public static class UpdateStatus {
+        @NotNull
+        ApplicationStatus applicationStatus;
+    }
 }
