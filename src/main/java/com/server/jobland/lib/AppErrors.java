@@ -13,4 +13,7 @@ public class AppErrors {
     public static final String FAILED_TO_CREATE = "failed to create, try again!";
     public static final String EXISTING_RECORD = "a record already exists";
     public static final String CANNOT_DELETE_APPLICATION = "you can only delete applcations that are in SUBMITTED and VIEWED status";
+    public static final String FILE_IS_EMPTY = "file is empty!";
+    public static final String ONLY_IMAGES_ALLOWED = "only images allowed (jpag, jpg, png, svg)!";
+    public static final String INVALID_TARGET_DIRECTORY = "invalid target directory!";
 }
