@@ -104,6 +104,9 @@ public class Job {
     private Member company;
 
     @Transient
+    private Long appliedCount;
+
+    @Transient
     @JsonIgnoreProperties({ "company", "candidate", "job" })
     private Application meApplied;
 

@@ -133,4 +133,8 @@ public class ApplicationService {
     public Optional<Application> findByCandidateIdAndJobId(String candidateId, String jobId) {
         return applicationRepository.findByCandidateIdAndJobId(candidateId, jobId);
     }
+
+    public Long countByJobId(String jobId) {
+        return applicationRepository.countByJobId(jobId);
+    }
 }

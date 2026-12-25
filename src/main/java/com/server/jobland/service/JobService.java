@@ -85,7 +85,6 @@ public class JobService {
                 targetJob.setJobViews(targetJob.getJobViews() + 1);
             }
 
-            // TODO: Me Appllied
             applicationService.findByCandidateIdAndJobId(visitorId, targetId).ifPresent(app -> {
                 targetJob.setMeApplied(app);
             });
@@ -160,6 +159,10 @@ public class JobService {
                 query.getSearch(),
                 pageRequest);
 
+        jobList.getContent().forEach(item -> {
+            item.setAppliedCount(applicationService.countByJobId(item.getId()));
+        });
+
         Map<String, Object> result = new HashMap<>();
         result.put("list", jobList.getContent());
         result.put("total", jobList.getTotalElements());
@@ -171,8 +174,6 @@ public class JobService {
         String companyId = securityUtils.getCurrentUser().getId();
         Job targetJob = jobRepository.findByIdAndCompanyId(id, companyId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, AppErrors.DATA_NOT_FOUND));
-
-        // TODO: applied count
 
         return targetJob;
     }
@@ -199,6 +200,10 @@ public class JobService {
                 query.getCompanyId(),
                 query.getSearch(),
                 pageRequest);
+
+        jobList.getContent().forEach(item -> {
+            item.setAppliedCount(applicationService.countByJobId(item.getId()));
+        });
 
         Map<String, Object> result = new HashMap<>();
         result.put("list", jobList.getContent());
